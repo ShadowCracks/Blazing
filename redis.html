@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Character Roster</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .character-count {
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .rarity-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .rarity-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid;
+        }
+
+        .rarity-6star .rarity-header { border-bottom-color: #FF1493; }
+        .rarity-5star .rarity-header { border-bottom-color: #FFD700; }
+        .rarity-4star .rarity-header { border-bottom-color: #9C27B0; }
+        .rarity-3star .rarity-header { border-bottom-color: #2196F3; }
+        .rarity-2star .rarity-header { border-bottom-color: #4CAF50; }
+
+        .rarity-title {
+            display: flex;
+            align-items: center;
+        }
+
+        .rarity-header h2 {
+            font-size: 2em;
+            margin-right: 15px;
+        }
+
+        .rarity-6star h2 { color: #FF1493; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); }
+        .rarity-5star h2 { color: #FFD700; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); }
+        .rarity-4star h2 { color: #9C27B0; }
+        .rarity-3star h2 { color: #2196F3; }
+        .rarity-2star h2 { color: #4CAF50; }
+
+        .stars {
+            font-size: 1.5em;
+        }
+
+        .rarity-6star .stars { color: #FF1493; }
+        .rarity-5star .stars { color: #FFD700; }
+        .rarity-4star .stars { color: #9C27B0; }
+        .rarity-3star .stars { color: #2196F3; }
+        .rarity-2star .stars { color: #4CAF50; }
+
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .character-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 12px;
+            padding: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .character-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .rarity-6star .character-card {
+            background: linear-gradient(135deg, #FFB6C1 0%, #FF69B4 100%);
+            border-color: #FF1493;
+        }
+
+        .rarity-5star .character-card {
+            background: linear-gradient(135deg, #FFF8DC 0%, #FFE4B5 100%);
+            border-color: #FFD700;
+        }
+
+        .rarity-4star .character-card {
+            background: linear-gradient(135deg, #E1BEE7 0%, #CE93D8 100%);
+            border-color: #9C27B0;
+        }
+
+        .character-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #1e3c72;
+        }
+
+        .character-variant {
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .character-badges {
+            display: flex;
+            gap: 8px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .element-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85em;
+        }
+
+        .element-fire { background: linear-gradient(135deg, #ff6b6b, #ff8e53); }
+        .element-water { background: linear-gradient(135deg, #4ecdc4, #44a3aa); }
+        .element-earth { background: linear-gradient(135deg, #8b7355, #a0826d); }
+        .element-wind { background: linear-gradient(135deg, #52c234, #7fcdcd); }
+        .element-light { background: linear-gradient(135deg, #ffd89b, #fff3b0); color: #333; }
+        .element-dark { background: linear-gradient(135deg, #434343, #000000); }
+
+        .role-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            background: #2a5298;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85em;
+        }
+
+        .special-tag {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #ff6b6b;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        .limited-tag {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+        }
+
+        .festival-tag {
+            background: linear-gradient(135deg, #FF1493, #FF69B4);
+        }
+
+        .pvp-tag {
+            background: linear-gradient(135deg, #8A2BE2, #4B0082);
+        }
+
+        .collab-tag {
+            background: linear-gradient(135deg, #00CED1, #20B2AA);
+        }
+
+        .ultimate-name {
+            background: rgba(0,0,0,0.05);
+            padding: 6px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 0.85em;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+
+        .count-badge {
+            background: rgba(0,0,0,0.1);
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .section-divider {
+            margin: 20px 0;
+            padding: 10px;
+            background: rgba(0,0,0,0.05);
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🗡️Complete Roster 🗡️</h1>
+            <p style="color: #f0f0f0; font-size: 1.2em;">All Character Variants & Forms</p>
+            <div class="character-count">📊 Total Characters: 127</div>
+        </div>
+
+        <!-- 6 STAR BLAZING FESTIVAL EXCLUSIVES -->
+        <div class="rarity-section rarity-6star">
+            <div class="rarity-header">
+                <div class="rarity-title">
+                    <h2>BLAZING FESTIVAL EXCLUSIVES</h2>
+                    <span class="stars">★★★★★★</span>
+                </div>
+                <span class="count-badge">15 Characters</span>
+            </div>
+            
+            <div class="character-grid">
+                <div class="character-card">
+                    <span class="special-tag festival-tag">FESTIVAL</span>
+                    <div class="character-name">Kaito Asura</div>
+                    <div class="character-variant">[Six Paths Sage]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-light">✨ Light</span>
+                        <span class="role-badge">God Tier</span>
+                    </div>
+                    <div class="ultimate-name">🌟 Infinite Spirit Convergence</div>
+                </div>
+
+                <div class="character-card">
+                    <span class="special-tag festival-tag">FESTIVAL</span>
+                    <div class="character-name">Ryu Kurosaki</div>
+                    <div class="character-variant">[Eternal Darkness]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-dark">🌙 Dark</span>
+                        <span class="role-badge">Destroyer</span>
+                    </div>
+                    <div class="ultimate-name">💀 Void Annihilation</div>
+                </div>
+
+                <div class="character-card">
+                    <span class="special-tag festival-tag">FESTIVAL</span>
+                    <div class="character-name">Sakura Himura</div>
+                    <div class="character-variant">[Phoenix Goddess]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-fire">🔥 Fire</span>
+                        <span class="role-badge">Immortal</span>
+                    </div>
+                    <div class="ultimate-name">🔥 Eternal Phoenix Domain</div>
+                </div>
+
+                <div class="character-card">
+                    <span class="special-tag limited-tag">LIMITED</span>
+                    <div class="character-name">Akuma Void</div>
+                    <div class="character-variant">[True Form]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-dark">🌙 Dark</span>
+                        <span class="role-badge">Final Boss</span>
+                    </div>
+                    <div class="ultimate-name">⚫ Universal Collapse</div>
+                </div>
+
+                <div class="character-card">
+                    <span class="special-tag festival-tag">FESTIVAL</span>
+                    <div class="character-name">Mizuki Aozora</div>
+                    <div class="character-variant">[Dragon Empress]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-water">💧 Water</span>
+                        <span class="role-badge">Sovereign</span>
+                    </div>
+                    <div class="ultimate-name">🐉 Leviathan's Domain</div>
+                </div>
+
+                <div class="character-card">
+                    <span class="special-tag festival-tag">FESTIVAL</span>
+                    <div class="character-name">Master Tetsuya</div>
+                    <div class="character-variant">[Titan Mode]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-earth">🌍 Earth</span>
+                        <span class="role-badge">Colossus</span>
+                    </div>
+                    <div class="ultimate-name">⛰️ Continental Crush</div>
+                </div>
+
+                <div class="character-card">
+                    <span class="special-tag festival-tag">FESTIVAL</span>
+                    <div class="character-name">Luna Starweaver</div>
+                    <div class="character-variant">[Cosmic Oracle]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-light">✨ Light</span>
+                        <span class="role-badge">Divine</span>
+                    </div>
+                    <div class="ultimate-name">🌌 Celestial Judgment</div>
+                </div>
+
+                <div class="character-card">
+                    <span class="special-tag pvp-tag">PVP META</span>
+                    <div class="character-name">Kai & Yuki</div>
+                    <div class="character-variant">[Perfect Sync]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-wind">🌪️ Wind</span>
+                        <span class="role-badge">Duo God</span>
+                    </div>
+                    <div class="ultimate-name">🌪️ Eternal Storm</div>
+                </div>
+
+                <div class="character-card">
+                    <span class="special-tag limited-tag">NEW YEAR</span>
+                    <div class="character-name">Kaito Asura</div>
+                    <div class="character-variant">[New Year Kimono]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-fire">🔥 Fire</span>
+                        <span class="role-badge">Celebration</span>
+                    </div>
+                    <div class="ultimate-name">🎆 Fortune's Blessing</div>
+                </div>
+
+                <div class="character-card">
+                    <span class="special-tag limited-tag">ANNIVERSARY</span>
+                    <div class="character-name">Ryu & Kaito</div>
+                    <div class="character-variant">[Eternal Rivals]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-dark">🌙 Dark</span>
+                        <span class="element-badge element-light">✨ Light</span>
+                    </div>
+                    <div class="ultimate-name">⚔️ Destined Clash</div>
+                </div>
+
+                <div class="character-card">
+                    <span class="special-tag festival-tag">FESTIVAL</span>
+                    <div class="character-name">Jin Kazama</div>
+                    <div class="character-variant">[Thunder God]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-wind">🌪️ Wind</span>
+                        <span class="role-badge">Ascended</span>
+                    </div>
+                    <div class="ultimate-name">⚡ Divine Thunder</div>
+                </div>
+
+                <div class="character-card">
+                    <span class="special-tag limited-tag">SUMMER</span>
+                    <div class="character-name">Sakura Himura</div>
+                    <div class="character-variant">[Beach Festival]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-water">💧 Water</span>
+                        <span class="role-badge">Limited</span>
+                    </div>
+                    <div class="ultimate-name">🌊 Summer Phoenix</div>
+                </div>
+
+                <div class="character-card">
+                    <span class="special-tag limited-tag">HALLOWEEN</span>
+                    <div class="character-name">Luna Starweaver</div>
+                    <div class="character-variant">[Witch Form]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-dark">🌙 Dark</span>
+                        <span class="role-badge">Seasonal</span>
+                    </div>
+                    <div class="ultimate-name">🎃 Nightmare Curse</div>
+                </div>
+
+                <div class="character-card">
+                    <span class="special-tag collab-tag">COLLAB</span>
+                    <div class="character-name">Guest Hero A</div>
+                    <div class="character-variant">[Crossover Special]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-fire">🔥 Fire</span>
+                        <span class="role-badge">Guest</span>
+                    </div>
+                    <div class="ultimate-name">🌟 Signature Move</div>
+                </div>
+
+                <div class="character-card">
+                    <span class="special-tag festival-tag">FESTIVAL</span>
+                    <div class="character-name">Yui Nakamura</div>
+                    <div class="character-variant">[Ice Empress]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-water">💧 Water</span>
+                        <span class="role-badge">Ascended</span>
+                    </div>
+                    <div class="ultimate-name">❄️ Absolute Zero</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5 STAR LEGENDARY CHARACTERS -->
+        <div class="rarity-section rarity-5star">
+            <div class="rarity-header">
+                <div class="rarity-title">
+                    <h2>LEGENDARY WARRIORS</h2>
+                    <span class="stars">★★★★★</span>
+                </div>
+                <span class="count-badge">35 Characters</span>
+            </div>
+
+            <div class="section-divider">Main Story Versions</div>
+            <div class="character-grid">
+                <div class="character-card">
+                    <div class="character-name">Kaito Asura</div>
+                    <div class="character-variant">[Spirit Walker]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-light">✨ Light</span>
+                        <span class="role-badge">All-Rounder</span>
+                    </div>
+                    <div class="ultimate-name">Six Paths Convergence</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Kaito Asura</div>
+                    <div class="character-variant">[Awakened Power]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-fire">🔥 Fire</span>
+                        <span class="role-badge">DPS</span>
+                    </div>
+                    <div class="ultimate-name">Crimson Spirit Mode</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Kaito Asura</div>
+                    <div class="character-variant">[Master Form]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-wind">🌪️ Wind</span>
+                        <span class="role-badge">Speed</span>
+                    </div>
+                    <div class="ultimate-name">Tempest Spirit Dance</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Ryu Kurosaki</div>
+                    <div class="character-variant">[Shadow Blade]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-dark">🌙 Dark</span>
+                        <span class="role-badge">Assassin</span>
+                    </div>
+                    <div class="ultimate-name">Infinite Shadow Execution</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Ryu Kurosaki</div>
+                    <div class="character-variant">[Curse Mark]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-dark">🌙 Dark</span>
+                        <span class="role-badge">Berserker</span>
+                    </div>
+                    <div class="ultimate-name">Yamikiri Unleashed</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Ryu Kurosaki</div>
+                    <div class="character-variant">[Redeemed]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-light">✨ Light</span>
+                        <span class="role-badge">Balanced</span>
+                    </div>
+                    <div class="ultimate-name">Light & Shadow Unity</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Sakura Himura</div>
+                    <div class="character-variant">[Phoenix Princess]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-fire">🔥 Fire</span>
+                        <span class="role-badge">Mage</span>
+                    </div>
+                    <div class="ultimate-name">Phoenix Rebirth</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Sakura Himura</div>
+                    <div class="character-variant">[Battle Mode]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-fire">🔥 Fire</span>
+                        <span class="role-badge">DPS</span>
+                    </div>
+                    <div class="ultimate-name">Crimson Phoenix Strike</div>
+                </div>
+
+                <div class="character-card">
+                    <span class="special-tag pvp-tag">PVP</span>
+                    <div class="character-name">Sakura Himura</div>
+                    <div class="character-variant">[Royal Guard]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-earth">🌍 Earth</span>
+                        <span class="role-badge">Tank</span>
+                    </div>
+                    <div class="ultimate-name">Phoenix Fortress</div>
+                </div>
+            </div>
+
+            <div class="section-divider">Clan Leaders & Masters</div>
+            <div class="character-grid">
+                <div class="character-card">
+                    <div class="character-name">Master Tetsuya</div>
+                    <div class="character-variant">[Iron Mountain]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-earth">🌍 Earth</span>
+                        <span class="role-badge">Tank</span>
+                    </div>
+                    <div class="ultimate-name">Titan's Wrath</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Master Tetsuya</div>
+                    <div class="character-variant">[Young Warrior]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-earth">🌍 Earth</span>
+                        <span class="role-badge">Bruiser</span>
+                    </div>
+                    <div class="ultimate-name">Mountain Breaker</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Mizuki Aozora</div>
+                    <div class="character-variant">[Tidal Empress]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-water">💧 Water</span>
+                        <span class="role-badge">Controller</span>
+                    </div>
+                    <div class="ultimate-name">Leviathan's Judgment</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Mizuki Aozora</div>
+                    <div class="character-variant">[Storm Caller]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-wind">🌪️ Wind</span>
+                        <span class="role-badge">Mage</span>
+                    </div>
+                    <div class="ultimate-name">Tempest Tsunami</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Luna Starweaver</div>
+                    <div class="character-variant">[Celestial Oracle]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-light">✨ Light</span>
+                        <span class="role-badge">Healer</span>
+                    </div>
+                    <div class="ultimate-name">Divine Intervention</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Luna Starweaver</div>
+                    <div class="character-variant">[Battle Priestess]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-light">✨ Light</span>
+                        <span class="role-badge">Support</span>
+                    </div>
+                    <div class="ultimate-name">Sacred Light Barrage</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Kai & Yuki</div>
+                    <div class="character-variant">[Storm Twins]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-wind">🌪️ Wind</span>
+                        <span class="role-badge">Duo Unit</span>
+                    </div>
+                    <div class="ultimate-name">Twin Tempest</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Kai</div>
+                    <div class="character-variant">[Solo - Blade Master]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-wind">🌪️ Wind</span>
+                        <span class="role-badge">DPS</span>
+                    </div>
+                    <div class="ultimate-name">Hurricane Blade</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Yuki</div>
+                    <div class="character-variant">[Solo - Wind Archer]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-wind">🌪️ Wind</span>
+                        <span class="role-badge">Ranger</span>
+                    </div>
+                    <div class="ultimate-name">Storm Arrow</div>
+                </div>
+            </div>
+
+            <div class="section-divider">Villains & Antagonists</div>
+            <div class="character-grid">
+                <div class="character-card">
+                    <span class="special-tag limited-tag">BOSS</span>
+                    <div class="character-name">Akuma Void</div>
+                    <div class="character-variant">[Void Emperor]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-dark">🌙 Dark</span>
+                        <span class="role-badge">Destroyer</span>
+                    </div>
+                    <div class="ultimate-name">Reality Collapse</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">General Kuroda</div>
+                    <div class="character-variant">[Shadow Commander]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-dark">🌙 Dark</span>
+                        <span class="role-badge">Tank</span>
+                    </div>
+                    <div class="ultimate-name">Dark Army March</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Corrupted Tetsuya</div>
+                    <div class="character-variant">[Dark Timeline]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-dark">🌙 Dark</span>
+                        <span class="role-badge">Bruiser</span>
+                    </div>
+                    <div class="ultimate-name">Fallen Mountain</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Shadow Sakura</div>
+                    <div class="character-variant">[Mirror World]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-dark">🌙 Dark</span>
+                        <span class="role-badge">Mage</span>
+                    </div>
+                    <div class="ultimate-name">Black Phoenix</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Ancient Dragon</div>
+                    <div class="character-variant">[Raid Boss]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-fire">🔥 Fire</span>
+                        <span class="role-badge">Raid</span>
+                    </div>
+                    <div class="ultimate-name">Dragon's Apocalypse</div>
+                </div>
+            </div>
+
+            <div class="section-divider">Special & Event Versions</div>
+            <div class="character-grid">
+                <div class="character-card">
+                    <span class="special-tag limited-tag">VALENTINE</span>
+                    <div class="character-name">Sakura & Kaito</div>
+                    <div class="character-variant">[Valentine Special]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-fire">🔥 Fire</span>
+                        <span class="role-badge">Duo</span>
+                    </div>
+                    <div class="ultimate-name">Love's Eternal Flame</div>
+                </div>
+
+                <div class="character-card">
+                    <span class="special-tag limited-tag">XMAS</span>
+                    <div class="character-name">Luna Starweaver</div>
+                    <div class="character-variant">[Christmas Spirit]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-water">💧 Water</span>
+                        <span class="role-badge">Support</span>
+                    </div>
+                    <div class="ultimate-name">Winter Miracle</div>
+                </div>
+
+                <div class="character-card">
+                    <span class="special-tag pvp-tag">PVP REWARD</span>
+                    <div class="character-name">Ryu Kurosaki</div>
+                    <div class="character-variant">[Champion]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-dark">🌙 Dark</span>
+                        <span class="role-badge">PvP Meta</span>
+                    </div>
+                    <div class="ultimate-name">Champion's Blade</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4 STAR EPIC CHARACTERS -->
+        <div class="rarity-section rarity-4star">
+            <div class="rarity-header">
+                <div class="rarity-title">
+                    <h2>EPIC WARRIORS</h2>
+                    <span class="stars">★★★★</span>
+                </div>
+                <span class="count-badge">40 Characters</span>
+            </div>
+            
+            <div class="section-divider">Supporting Cast Variants</div>
+            <div class="character-grid">
+                <div class="character-card">
+                    <div class="character-name">Jin Kazama</div>
+                    <div class="character-variant">[Lightning Fist]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-wind">🌪️ Wind</span>
+                        <span class="role-badge">Brawler</span>
+                    </div>
+                    <div class="ultimate-name">Thunder Rush</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Jin Kazama</div>
+                    <div class="character-variant">[Academy Days]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-earth">🌍 Earth</span>
+                        <span class="role-badge">Tank</span>
+                    </div>
+                    <div class="ultimate-name">Iron Defense</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Yui Nakamura</div>
+                    <div class="character-variant">[Ice Dancer]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-water">💧 Water</span>
+                        <span class="role-badge">Controller</span>
+                    </div>
+                    <div class="ultimate-name">Frozen Waltz</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Yui Nakamura</div>
+                    <div class="character-variant">[Summer Festival]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-fire">🔥 Fire</span>
+                        <span class="role-badge">Support</span>
+                    </div>
+                    <div class="ultimate-name">Festival Dance</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Takeshi Yamamoto</div>
+                    <div class="character-variant">[Stone Sentinel]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-earth">🌍 Earth</span>
+                        <span class="role-badge">Defender</span>
+                    </div>
+                    <div class="ultimate-name">Fortress Mode</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Akira Shadowbane</div>
+                    <div class="character-variant">[Night Hunter]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-dark">🌙 Dark</span>
+                        <span class="role-badge">Assassin</span>
+                    </div>
+                    <div class="ultimate-name">Silent Kill</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Maya Solaris</div>
+                    <div class="character-variant">[Dawn Priestess]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-light">✨ Light</span>
+                        <span class="role-badge">Support</span>
+                    </div>
+                    <div class="ultimate-name">Sunrise Blessing</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Hiro Blaze</div>
+                    <div class="character-variant">[Flame Archer]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-fire">🔥 Fire</span>
+                        <span class="role-badge">Ranger</span>
+                    </div>
+                    <div class="ultimate-name">Phoenix Arrow</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Captain Renji</div>
+                    <div class="character-variant">[Elite Guard]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-earth">🌍 Earth</span>
+                        <span class="role-badge">Tank</span>
+                    </div>
+                    <div class="ultimate-name">Shield Wall</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Sora Windwalker</div>
+                    <div class="character-variant">[Scout Leader]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-wind">🌪️ Wind</span>
+                        <span class="role-badge">Speed</span>
+                    </div>
+                    <div class="ultimate-name">Wind Rush</div>
+                </div>
+            </div>
+
+            <div class="section-divider">Academy & Young Versions</div>
+            <div class="character-grid">
+                <div class="character-card">
+                    <div class="character-name">Young Kaito</div>
+                    <div class="character-variant">[Pre-Awakening]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-light">✨ Light</span>
+                        <span class="role-badge">Beginner</span>
+                    </div>
+                    <div class="ultimate-name">Spirit Burst</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Young Ryu</div>
+                    <div class="character-variant">[Academy Prodigy]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-dark">🌙 Dark</span>
+                        <span class="role-badge">Student</span>
+                    </div>
+                    <div class="ultimate-name">Shadow Strike</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Young Sakura</div>
+                    <div class="character-variant">[Princess Training]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-fire">🔥 Fire</span>
+                        <span class="role-badge">Trainee</span>
+                    </div>
+                    <div class="ultimate-name">Flame Burst</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Academy Kai</div>
+                    <div class="character-variant">[Before Yuki]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-wind">🌪️ Wind</span>
+                        <span class="role-badge">Solo</span>
+                    </div>
+                    <div class="ultimate-name">Wind Blade</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Academy Yuki</div>
+                    <div class="character-variant">[Before Kai]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-wind">🌪️ Wind</span>
+                        <span class="role-badge">Solo</span>
+                    </div>
+                    <div class="ultimate-name">Gale Shot</div>
+                </div>
+            </div>
+
+            <div class="section-divider">Emergency Mission Units</div>
+            <div class="character-grid">
+                <div class="character-card">
+                    <span class="special-tag">EM</span>
+                    <div class="character-name">Fire General</div>
+                    <div class="character-variant">[Raid Drop]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-fire">🔥 Fire</span>
+                        <span class="role-badge">Free Unit</span>
+                    </div>
+                    <div class="ultimate-name">Flame Command</div>
+                </div>
+
+                <div class="character-card">
+                    <span class="special-tag">EM</span>
+                    <div class="character-name">Water Guardian</div>
+                    <div class="character-variant">[Raid Drop]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-water">💧 Water</span>
+                        <span class="role-badge">Free Unit</span>
+                    </div>
+                    <div class="ultimate-name">Tidal Defense</div>
+                </div>
+
+                <div class="character-card">
+                    <span class="special-tag">EM</span>
+                    <div class="character-name">Shadow Assassin</div>
+                    <div class="character-variant">[Impact Reward]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-dark">🌙 Dark</span>
+                        <span class="role-badge">Free Unit</span>
+                    </div>
+                    <div class="ultimate-name">Dark Strike</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 STAR RARE CHARACTERS -->
+        <div class="rarity-section rarity-3star">
+            <div class="rarity-header">
+                <div class="rarity-title">
+                    <h2>RARE WARRIORS</h2>
+                    <span class="stars">★★★</span>
+                </div>
+                <span class="count-badge">25 Characters</span>
+            </div>
+            
+            <div class="character-grid">
+                <div class="character-card">
+                    <div class="character-name">Kenji</div>
+                    <div class="character-variant">[Village Guard]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-earth">🌍 Earth</span>
+                        <span class="role-badge">Tank</span>
+                    </div>
+                    <div class="ultimate-name">Guardian Stance</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Rika</div>
+                    <div class="character-variant">[Spirit Apprentice]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-light">✨ Light</span>
+                        <span class="role-badge">Healer</span>
+                    </div>
+                    <div class="ultimate-name">Healing Circle</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Taro</div>
+                    <div class="character-variant">[Wind Scout]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-wind">🌪️ Wind</span>
+                        <span class="role-badge">Scout</span>
+                    </div>
+                    <div class="ultimate-name">Swift Strike</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Shin</div>
+                    <div class="character-variant">[Flame Rookie]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-fire">🔥 Fire</span>
+                        <span class="role-badge">DPS</span>
+                    </div>
+                    <div class="ultimate-name">Flame Burst</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Mizu</div>
+                    <div class="character-variant">[Water Acolyte]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-water">💧 Water</span>
+                        <span class="role-badge">Support</span>
+                    </div>
+                    <div class="ultimate-name">Water Shield</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Kuro</div>
+                    <div class="character-variant">[Shadow Thief]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-dark">🌙 Dark</span>
+                        <span class="role-badge">Debuffer</span>
+                    </div>
+                    <div class="ultimate-name">Steal</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Village Elder</div>
+                    <div class="character-variant">[Wise Sage]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-light">✨ Light</span>
+                        <span class="role-badge">Support</span>
+                    </div>
+                    <div class="ultimate-name">Ancient Wisdom</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Fire Soldier</div>
+                    <div class="character-variant">[Infantry]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-fire">🔥 Fire</span>
+                        <span class="role-badge">Basic</span>
+                    </div>
+                    <div class="ultimate-name">Fire Strike</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Water Mage</div>
+                    <div class="character-variant">[Novice]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-water">💧 Water</span>
+                        <span class="role-badge">Mage</span>
+                    </div>
+                    <div class="ultimate-name">Water Bolt</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Earth Warrior</div>
+                    <div class="character-variant">[Recruit]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-earth">🌍 Earth</span>
+                        <span class="role-badge">Tank</span>
+                    </div>
+                    <div class="ultimate-name">Stone Guard</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Wind Runner</div>
+                    <div class="character-variant">[Messenger]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-wind">🌪️ Wind</span>
+                        <span class="role-badge">Speed</span>
+                    </div>
+                    <div class="ultimate-name">Quick Dash</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Light Monk</div>
+                    <div class="character-variant">[Temple Guard]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-light">✨ Light</span>
+                        <span class="role-badge">Balanced</span>
+                    </div>
+                    <div class="ultimate-name">Holy Strike</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Dark Cultist</div>
+                    <div class="character-variant">[Minion]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-dark">🌙 Dark</span>
+                        <span class="role-badge">Debuffer</span>
+                    </div>
+                    <div class="ultimate-name">Curse</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2 STAR COMMON CHARACTERS -->
+        <div class="rarity-section rarity-2star">
+            <div class="rarity-header">
+                <div class="rarity-title">
+                    <h2>COMMON UNITS</h2>
+                    <span class="stars">★★</span>
+                </div>
+                <span class="count-badge">12 Characters</span>
+            </div>
+            
+            <div class="character-grid">
+                <div class="character-card">
+                    <div class="character-name">Fire Trainee</div>
+                    <div class="character-variant">[Starter]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-fire">🔥 Fire</span>
+                        <span class="role-badge">Basic</span>
+                    </div>
+                    <div class="ultimate-name">Small Flame</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Water Student</div>
+                    <div class="character-variant">[Starter]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-water">💧 Water</span>
+                        <span class="role-badge">Basic</span>
+                    </div>
+                    <div class="ultimate-name">Water Splash</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Earth Recruit</div>
+                    <div class="character-variant">[Starter]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-earth">🌍 Earth</span>
+                        <span class="role-badge">Basic</span>
+                    </div>
+                    <div class="ultimate-name">Rock Throw</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Wind Novice</div>
+                    <div class="character-variant">[Starter]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-wind">🌪️ Wind</span>
+                        <span class="role-badge">Basic</span>
+                    </div>
+                    <div class="ultimate-name">Breeze</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Light Initiate</div>
+                    <div class="character-variant">[Starter]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-light">✨ Light</span>
+                        <span class="role-badge">Basic</span>
+                    </div>
+                    <div class="ultimate-name">Flash</div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-name">Shadow Follower</div>
+                    <div class="character-variant">[Starter]</div>
+                    <div class="character-badges">
+                        <span class="element-badge element-dark">🌙 Dark</span>
+                        <span class="role-badge">Basic</span>
+                    </div>
+                    <div class="ultimate-name">Dark Pulse</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
